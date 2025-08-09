@@ -1,0 +1,28 @@
+services:
+  proxy:
+    build: .
+    image: proxy-cache-service:latest
+    environment:
+      PORT: ${PORT:-3000}
+      API_BASE_URL: ${API_BASE_URL:-http://backend:80}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Example of passing custom header envs through Compose
+      # PROXY_HEADER_X_REQUESTED_WITH: ${PROXY_HEADER_X_REQUESTED_WITH:-proxy}
+    ports:
+      - '${PORT:-3000}:3000'
+    restart: unless-stopped
+
+  backend:
+    image: ealen/echo-server:latest
+    profiles: ['demo']
+    restart: unless-stopped
+
+  proxy-with-backend:
+    extends: proxy
+    depends_on:
+      - backend
+    profiles: ['demo']
+
+networks:
+  default:
+    name: proxy-cache-net

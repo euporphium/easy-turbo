@@ -1,0 +1,12 @@
+node_modules
+.pnpm-store
+.git
+.gitignore
+.DS_Store
+.env
+npm-debug.log*
+pnpm-debug.log*
+.cursorignore
+.prettierrc.json
+
+
